@@ -2,6 +2,7 @@ using Base;
 using OpenQA.Selenium;
 using PageObjects;
 using Reqnroll;
+using Serilog;
 
 namespace Tests
 {
@@ -14,6 +15,7 @@ namespace Tests
         public void LoginPageIsOpen()
         {
             _ = this.loginPage.Open();
+            Log.Information("Opening login page.");
         }
 
         [When(@"I enter username '(.*)' and password '(.*)'")]
@@ -21,6 +23,7 @@ namespace Tests
         {
             _ = this.loginPage.inputUsername(username)
                      .inputPassword(password);
+            Log.Information("Entering username and password.");
         }
 
         [When(@"I enter valid credentials")]
@@ -29,6 +32,7 @@ namespace Tests
             User user = new();
             _ = this.loginPage.inputUsername(user.Username)
                      .inputPassword(user.Password);
+            Log.Information("Entering valid username and password.");
         }
 
         [When(@"I clear inputs")]
@@ -36,18 +40,21 @@ namespace Tests
         {
             _ = this.loginPage.clearUsername();
             _ = this.loginPage.clearPassword();
+            Log.Warning("Username and password inputs cleared.");
         }
 
         [When(@"I clear password input")]
         public void ClearPasswordInput()
         {
             _ = this.loginPage.clearPassword();
+            Log.Warning("Password input cleared.");
         }
 
         [When(@"I click login without valid input")]
         public void SubmitLoginForm()
         {
             _ = this.loginPage.SubmitFails();
+            Log.Information("Submitting login form without valid input.");
         }
 
         [Then(@"I should see an 'Username is required' message")]
@@ -62,11 +69,10 @@ namespace Tests
         [Then(@"I should see an 'Password is required' message")]
         public void VerifyPasswordRequiredMessage()
         {
+            const string ExpectedMessage = "Epic sadface: Password is required";
             string errorMessage = this.loginPage.GetErrorMessage();
-            if (errorMessage != "Epic sadface: Password is required")
-            {
-                throw new NoSuchWindowException("Error message does not match expected value.");
-            }
+            Assert.AreEqual(ExpectedMessage, errorMessage,
+                $"The error message was incorrect. Expected: '{ExpectedMessage}', Actual: '{errorMessage}'");
         }
 
         [Then(@"I should see the dashboard page")]
