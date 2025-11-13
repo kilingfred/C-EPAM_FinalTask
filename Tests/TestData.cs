@@ -1,13 +1,8 @@
-﻿using Base;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Base;
 
 namespace Tests
 {
-    internal class TestData
+    internal static class TestData
     {
         public static IEnumerable<object[]> GetUsers()
         {

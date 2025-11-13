@@ -1,8 +1,5 @@
-﻿using Base.WebFactories;
+using Base.WebFactories;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
-using OpenQA.Selenium.Edge;
-using OpenQA.Selenium.Firefox;
 using System.Configuration;
 
 
@@ -12,9 +9,9 @@ namespace Base
     {
         private static readonly string browser = ConfigurationManager.AppSettings["browser"] ?? "chrome";
 
-        private DriverSingleton() 
+        private DriverSingleton()
         {
-            
+
         }
 
         public static IWebDriverFactory GetFactory(string browser)
@@ -28,18 +25,18 @@ namespace Base
             };
         }
 
-        public static IWebDriver GetDriver() 
+        public static IWebDriver CreateNewDriver()
         {
-            IWebDriverFactory factory = GetFactory(browser);
+            IWebDriver newDriver = GetFactory(browser).CreateWebDriver();
 
-            // Create the driver instance
-            IWebDriver newDriver = factory.CreateWebDriver();
-
-            // Apply standard configurations
             newDriver.Manage().Window.Maximize();
             newDriver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(3);
-
             return newDriver;
+        }
+
+        public static void CloseDriver(IWebDriver? driverToQuit)
+        {
+            driverToQuit?.Quit();
         }
     }
 }

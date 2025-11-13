@@ -18,7 +18,7 @@ namespace Tests.Features
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Reqnroll", "3.0.0.0")]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute()]
-    public partial class UserLoginFeature
+    public partial class UserLoginWithoutCredentialsFeature
     {
         
         private global::Reqnroll.ITestRunner testRunner;
@@ -27,7 +27,7 @@ namespace Tests.Features
         
         private static string[] featureTags = ((string[])(null));
         
-        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features", "User Login", null, global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
+        private static global::Reqnroll.FeatureInfo featureInfo = new global::Reqnroll.FeatureInfo(new global::System.Globalization.CultureInfo("en-US"), "Features", "User Login Without Credentials", null, global::Reqnroll.ProgrammingLanguage.CSharp, featureTags, InitializeCucumberMessages());
         
 #line 1 "UC_1.feature"
 #line hidden
@@ -122,7 +122,7 @@ namespace Tests.Features
         
         [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute(DisplayName="Clear inputs after entering valid credentials")]
         [global::Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Clear inputs after entering valid credentials")]
-        [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "User Login")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "User Login Without Credentials")]
         public async global::System.Threading.Tasks.Task ClearInputsAfterEnteringValidCredentials()
         {
             string[] tagsOfScenario = ((string[])(null));
@@ -151,7 +151,7 @@ namespace Tests.Features
   await testRunner.AndAsync("I clear inputs", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 6
-  await testRunner.AndAsync("I click login button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+  await testRunner.AndAsync("I click login without valid input", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 7
   await testRunner.ThenAsync("I should see an \'Username is required\' message", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");

@@ -1,32 +1,26 @@
-﻿using Base;
 using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PageObjects
 {
-    public class DashboardPage
+    public class DashboardPage(IWebDriver driver)
     {
-        private readonly IWebDriver driver = DriverSingleton.GetDriver();
-        
+        private readonly IWebDriver driver = driver;
+
         private readonly By titleLocator = By.CssSelector(".app_logo");
 
         private const string DASHBOARD_URL = "https://www.saucedemo.com/inventory.html";
 
-        public IWebElement TitleElement => driver.FindElement(titleLocator);
+        public IWebElement TitleElement => this.driver.FindElement(this.titleLocator);
 
         public DashboardPage Open()
         {
-            driver.Navigate().GoToUrl(DASHBOARD_URL);
+            this.driver.Navigate().GoToUrl(DASHBOARD_URL);
             return this;
         }
 
         public string GetTitleText()
         {
-            return TitleElement.Text;
+            return this.TitleElement.Text;
         }
     }
 }

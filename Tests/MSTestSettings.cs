@@ -1,1 +1,1 @@
-﻿[assembly: Parallelize(Scope = (ExecutionScope)3)]
+[assembly: Parallelize(Scope = ExecutionScope.ClassLevel, Workers = 3)]

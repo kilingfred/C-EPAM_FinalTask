@@ -1,4 +1,4 @@
-﻿using Base;
+using Base;
 using OpenQA.Selenium;
 using PageObjects;
 using Reqnroll;
@@ -6,20 +6,20 @@ using Reqnroll;
 namespace Tests
 {
     [Binding]
-    public sealed class LoginSteps : Common
+    public sealed class LoginSteps(LoginPage loginPage)
     {
-        private readonly LoginPage loginPage = new LoginPage();
+        private readonly LoginPage loginPage = loginPage;
 
-        [Given(@"I am on the login page")]
+        [Given(@"I am on login page")]
         public void LoginPageIsOpen()
         {
-            loginPage.Open();
+            _ = this.loginPage.Open();
         }
 
         [When(@"I enter username '(.*)' and password '(.*)'")]
         public void InputCredentials(string username, string password)
         {
-            loginPage.inputUsername(username)
+            _ = this.loginPage.inputUsername(username)
                      .inputPassword(password);
         }
 
@@ -27,57 +27,56 @@ namespace Tests
         public void InputValidCredentials()
         {
             User user = new();
-            loginPage.inputUsername(user.Username)
+            _ = this.loginPage.inputUsername(user.Username)
                      .inputPassword(user.Password);
         }
 
         [When(@"I clear inputs")]
         public void ClearInputs()
         {
-            loginPage.clearUsername();
-            loginPage.clearPassword();
+            _ = this.loginPage.clearUsername();
+            _ = this.loginPage.clearPassword();
         }
 
         [When(@"I clear password input")]
         public void ClearPasswordInput()
         {
-            loginPage.clearPassword();
+            _ = this.loginPage.clearPassword();
         }
 
-        [When(@"I click login button")]
+        [When(@"I click login without valid input")]
         public void SubmitLoginForm()
         {
-            loginPage.SubmitLogin();
+            _ = this.loginPage.SubmitFails();
         }
 
-        [Then(@"I should see an 'Username is required message'")]
+        [Then(@"I should see an 'Username is required' message")]
         public void VerifyUsernameRequiredMessage()
         {
             const string ExpectedMessage = "Epic sadface: Username is required";
-            string actualErrorMessage = loginPage.GetErrorMessage();
+            string actualErrorMessage = this.loginPage.GetErrorMessage();
             Assert.AreEqual(ExpectedMessage, actualErrorMessage,
                 $"The error message was incorrect. Expected: '{ExpectedMessage}', Actual: '{actualErrorMessage}'");
         }
 
-        [Then(@"I should see a 'Password is required message'")]
+        [Then(@"I should see an 'Password is required' message")]
         public void VerifyPasswordRequiredMessage()
         {
-            string errorMessage = loginPage.GetErrorMessage();
+            string errorMessage = this.loginPage.GetErrorMessage();
             if (errorMessage != "Epic sadface: Password is required")
             {
-                throw new Exception("Error message does not match expected value.");
+                throw new NoSuchWindowException("Error message does not match expected value.");
             }
         }
 
         [Then(@"I should see the dashboard page")]
         public void VerifyDashboardPage()
         {
-            DashboardPage dashboardPage = new DashboardPage();
-            dashboardPage.Open();
-            string titleText = dashboardPage.GetTitleText();
+            DashboardPage page = this.loginPage.SubmitSuccess();
+            string titleText = page.GetTitleText();
             if (titleText != "Swag Labs")
             {
-                throw new Exception("Dashboard page title does not match expected value.");
+                throw new NoSuchWindowException("Dashboard page title does not match expected value.");
             }
         }
     }
