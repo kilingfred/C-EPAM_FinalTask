@@ -7,7 +7,7 @@ namespace Base
 {
     public class DriverSingleton
     {
-        private static readonly string browser = ConfigurationManager.AppSettings["browser"];
+        private static readonly string browser = ConfigurationManager.AppSettings["browser"] ?? "chrome";
 
         private DriverSingleton()
         {

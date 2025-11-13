@@ -1,15 +1,9 @@
-﻿using Serilog;
+using Serilog;
 using Serilog.Core;
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Base
 {
-    public class LoggerUtil
+    public static class LoggerUtil
     {
         public static Logger CreateLogger()
         {
