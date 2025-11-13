@@ -21,6 +21,8 @@ namespace Base
                 "chrome" => new ChromeFactory(),
                 "firefox" => new FirefoxFactory(),
                 "edge" => new EdgeFactory(),
+                "ie" => new InternetExplorerFactory(),
+                "safari" => new SafariFactory(),
                 _ => throw new ArgumentException($"Unsupported browser: {browser}"),
             };
         }

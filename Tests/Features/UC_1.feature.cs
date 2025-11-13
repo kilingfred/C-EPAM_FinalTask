@@ -117,18 +117,27 @@ namespace Tests.Features
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/UC_1.feature.ndjson", 3);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/UC_1.feature.ndjson", 8);
         }
         
-        [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute(DisplayName="Clear inputs after entering valid credentials")]
-        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Clear inputs after entering valid credentials")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute(DisplayName="Clear inputs after entering any credentials")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Clear inputs after entering any credentials")]
         [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "User Login Without Credentials")]
-        public async global::System.Threading.Tasks.Task ClearInputsAfterEnteringValidCredentials()
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DataRowAttribute("problem_user", "secret_sauce", "0", null, DisplayName="Clear inputs after entering any credentials(problem_user,secret_sauce,0)")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DataRowAttribute("locked_out_user", "secret_sauce", "1", null, DisplayName="Clear inputs after entering any credentials(locked_out_user,secret_sauce,1)")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DataRowAttribute("perfomance_glitch_user", "secret_sauce", "2", null, DisplayName="Clear inputs after entering any credentials(perfomance_glitch_user,secret_sauce,2" +
+            ")")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DataRowAttribute("error_user", "secret_sauce", "3", null, DisplayName="Clear inputs after entering any credentials(error_user,secret_sauce,3)")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DataRowAttribute("visual_user", "secret_sauce", "4", null, DisplayName="Clear inputs after entering any credentials(visual_user,secret_sauce,4)")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DataRowAttribute("standard_user", "secret_sauce", "5", null, DisplayName="Clear inputs after entering any credentials(standard_user,secret_sauce,5)")]
+        public async global::System.Threading.Tasks.Task ClearInputsAfterEnteringAnyCredentials(string username, string password, string @__pickleIndex, string[] exampleTags)
         {
-            string[] tagsOfScenario = ((string[])(null));
+            string[] tagsOfScenario = exampleTags;
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "0";
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Clear inputs after entering valid credentials", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            argumentsOfScenario.Add("username", username);
+            argumentsOfScenario.Add("password", password);
+            string pickleIndex = @__pickleIndex;
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Clear inputs after entering any credentials", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
 #line 2
@@ -145,7 +154,7 @@ namespace Tests.Features
   await testRunner.GivenAsync("I am on login page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 4
-  await testRunner.WhenAsync("I enter valid credentials", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+  await testRunner.WhenAsync(string.Format("I enter username {0}  and password {1}", username, password), ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 5
   await testRunner.AndAsync("I clear inputs", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

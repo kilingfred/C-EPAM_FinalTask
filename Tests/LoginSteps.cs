@@ -1,5 +1,5 @@
 using Base;
-using OpenQA.Selenium;
+using FluentAssertions;
 using PageObjects;
 using Reqnroll;
 using Serilog;
@@ -18,7 +18,7 @@ namespace Tests
             Log.Information("Opening login page.");
         }
 
-        [When(@"I enter username '(.*)' and password '(.*)'")]
+        [When(@"I enter username (.*) and password (.*)")]
         public void InputCredentials(string username, string password)
         {
             _ = this.loginPage.inputUsername(username)
@@ -62,8 +62,8 @@ namespace Tests
         {
             const string ExpectedMessage = "Epic sadface: Username is required";
             string actualErrorMessage = this.loginPage.GetErrorMessage();
-            Assert.AreEqual(ExpectedMessage, actualErrorMessage,
-                $"The error message was incorrect. Expected: '{ExpectedMessage}', Actual: '{actualErrorMessage}'");
+            _ = actualErrorMessage.Should().Be(ExpectedMessage,
+                because: $"The error message was incorrect. Expected: '{ExpectedMessage}', Actual: '{actualErrorMessage}'");
         }
 
         [Then(@"I should see an 'Password is required' message")]
@@ -71,8 +71,8 @@ namespace Tests
         {
             const string ExpectedMessage = "Epic sadface: Password is required";
             string errorMessage = this.loginPage.GetErrorMessage();
-            Assert.AreEqual(ExpectedMessage, errorMessage,
-                $"The error message was incorrect. Expected: '{ExpectedMessage}', Actual: '{errorMessage}'");
+            _ = errorMessage.Should().Be(ExpectedMessage,
+                because: $"The error message was incorrect. Expected: '{ExpectedMessage}', Actual: '{errorMessage}'");
         }
 
         [Then(@"I should see the dashboard page")]
@@ -80,10 +80,8 @@ namespace Tests
         {
             DashboardPage page = this.loginPage.SubmitSuccess();
             string titleText = page.GetTitleText();
-            if (titleText != "Swag Labs")
-            {
-                throw new NoSuchWindowException("Dashboard page title does not match expected value.");
-            }
+            _ = titleText.Should().Be("Swag Labs",
+                because: $"The dashboard page title was incorrect. Expected: 'Swag Labs', Actual: '{titleText}'");
         }
     }
 }
